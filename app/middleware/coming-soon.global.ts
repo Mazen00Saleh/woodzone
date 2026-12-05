@@ -1,9 +1,7 @@
-import { launch } from '~/data/launch'
+import { isOpenPath } from '~/data/launch'
 
 export default defineNuxtRouteMiddleware((to) => {
-  if (!launch.enabled || to.path === '/coming-soon') return
-  const path = to.path.replace(/\/+$/, '') || '/'
-  if (!launch.openPaths.includes(path)) {
+  if (!isOpenPath(to.path)) {
     return navigateTo('/coming-soon', { redirectCode: 302 })
   }
 })

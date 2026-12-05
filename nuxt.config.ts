@@ -2,7 +2,25 @@
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
-  modules: ['@nuxtjs/tailwindcss', '@nuxt/icon'],
+  modules: ['@nuxtjs/tailwindcss', '@nuxt/icon', '@nuxtjs/supabase'],
+  // Supabase: URL and publishable key come from NUXT_PUBLIC_SUPABASE_URL / NUXT_PUBLIC_SUPABASE_KEY (.env).
+  // The module's built-in login redirect is off; app/middleware/admin.global.ts handles /admin access.
+  supabase: {
+    redirect: false,
+    types: '~/types/database.types.ts'
+  },
+  runtimeConfig: {
+    public: {
+      // Production domain encoded in QR codes (NUXT_PUBLIC_SITE_URL). Must not change once codes are printed.
+      siteUrl: ''
+    }
+  },
+  routeRules: {
+    // Admin dashboard runs in the browser only and is never indexed.
+    '/admin/**': { ssr: false, headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
+    // Project pages are reachable via QR codes while the site is closed; keep them out of search results.
+    '/projects/**': { headers: { 'X-Robots-Tag': 'noindex' } }
+  },
   // Tailwind's nesting plugin is not used (and tailwindcss 3.4 does not ship it), so disable it to silence the build warning.
   postcss: { plugins: { 'tailwindcss/nesting': false } },
   css: ['~/assets/css/main.css'],
