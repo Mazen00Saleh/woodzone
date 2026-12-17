@@ -2,6 +2,11 @@
 import { mainNav } from '~/data/navigation'
 
 const open = ref(false)
+onMounted(() => {
+  const onKey = (e: KeyboardEvent) => e.key === 'Escape' && (open.value = false)
+  window.addEventListener('keydown', onKey)
+  onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
+})
 const route = useRoute()
 watch(() => route.fullPath, () => (open.value = false))
 
@@ -33,15 +38,56 @@ onMounted(() => {
         aria-label="Menu"
         @click="open = !open"
       >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-          <path v-if="!open" d="M4 8h16M4 16h16" />
-          <path v-else d="M6 6l12 12M18 6L6 18" />
-        </svg>
+        <span class="relative block h-4 w-5" aria-hidden="true">
+          <span class="bar top-[3px]" :class="open ? 'translate-y-[5px] rotate-45' : ''" />
+          <span class="bar top-[11px]" :class="open ? '-translate-y-[3px] -rotate-45' : ''" />
+        </span>
       </button>
     </div>
 
-    <nav v-show="open" id="mobile-nav" class="glass-strong glass-shine mx-auto mt-2 max-w-5xl rounded-3xl p-2 md:hidden" aria-label="Mobile">
-      <NuxtLink v-for="item in mainNav" :key="item.to" :to="item.to" class="nav-link block !rounded-2xl !py-3 !text-base">{{ item.label }}</NuxtLink>
-    </nav>
+    <Transition name="mobile-nav">
+      <nav v-if="open" id="mobile-nav" class="glass-strong glass-shine mx-auto mt-2 max-w-5xl origin-top-right rounded-3xl p-2 md:hidden" aria-label="Mobile">
+        <NuxtLink
+          v-for="(item, i) in mainNav"
+          :key="item.to"
+          :to="item.to"
+          class="nav-link mobile-nav-item block !rounded-2xl !py-3 !text-base"
+          :style="{ '--i': i }"
+        >{{ item.label }}</NuxtLink>
+      </nav>
+    </Transition>
   </header>
 </template>
+
+<style scoped>
+/* Burger bars: two lines that rotate into a cross. */
+.bar {
+  position: absolute;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  border-radius: 9999px;
+  background: currentColor;
+  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Panel drops from the button, softens into focus, then the links follow one by one. */
+.mobile-nav-enter-active,
+.mobile-nav-leave-active {
+  transition: opacity 350ms cubic-bezier(0.16, 1, 0.3, 1), transform 450ms cubic-bezier(0.16, 1, 0.3, 1), filter 350ms ease;
+}
+.mobile-nav-enter-from,
+.mobile-nav-leave-to {
+  opacity: 0;
+  transform: translateY(-10px) scale(0.94);
+  filter: blur(8px);
+}
+.mobile-nav-enter-active .mobile-nav-item {
+  transition: opacity 500ms cubic-bezier(0.16, 1, 0.3, 1), transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(80ms + var(--i) * 60ms);
+}
+.mobile-nav-enter-from .mobile-nav-item {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+</style>

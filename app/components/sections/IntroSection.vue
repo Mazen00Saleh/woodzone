@@ -14,10 +14,18 @@ const values = ['Precision', 'Quality', 'Timely delivery', 'Durability']
           <p>{{ company?.summary[0] }}</p>
           <p>{{ company?.summary[1] }}</p>
         </div>
-        <ul class="mt-8 flex flex-wrap gap-2.5">
-          <li v-for="v in values" :key="v" class="glass rounded-full px-4 py-2 text-sm font-medium text-ink/80">{{ v }}</li>
+        <!-- Values are quiet labels (not buttons), so the one real action below stands apart from them. -->
+        <ul class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium text-ink/60">
+          <li v-for="v in values" :key="v" class="flex items-center gap-2">
+            <span class="h-1.5 w-1.5 rounded-full bg-ember" aria-hidden="true" />{{ v }}
+          </li>
         </ul>
-        <div class="mt-9"><BaseButton to="/about" variant="outline">About Wood Zone</BaseButton></div>
+        <div class="mt-12">
+          <BaseButton to="/about">
+            About Wood Zone
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </BaseButton>
+        </div>
       </Reveal>
 
       <Reveal :delay="150" class="relative">
