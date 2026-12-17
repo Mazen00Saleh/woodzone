@@ -49,8 +49,8 @@ async function onSubmit(values: ProjectFormInput) {
       </div>
     </div>
 
-    <div class="mt-5 grid items-start gap-4 xl:grid-cols-2">
-      <section class="rounded-xl border border-stone bg-white p-4 sm:p-5">
+    <div class="mt-5 grid grid-cols-1 items-start gap-4 xl:grid-cols-2">
+      <section class="min-w-0 rounded-xl border border-stone bg-white p-4 sm:p-5">
         <h2 class="mb-3 text-sm font-semibold">Details</h2>
         <ProjectForm mode="create" :error-message="errorMessage" @submit="onSubmit" />
       </section>
