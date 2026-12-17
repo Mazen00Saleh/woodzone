@@ -4,11 +4,14 @@ useSeoMeta({ title: 'Contact | Wood Zone', description: 'Speak with the Wood Zon
 
 <template>
   <div>
-    <PageHeader eyebrow="Get in touch" title="Contact" intro="Speak with the Wood Zone team about your project." />
-    <section class="py-14 sm:py-20">
-      <Container class="grid gap-14 lg:grid-cols-[2fr_1fr] lg:gap-20">
-        <Reveal><ContactForm /></Reveal>
+    <PageHeader title="Contact" intro="Speak with the Wood Zone team about your project." />
+    <section class="pb-16 sm:pb-24">
+      <Container class="grid grid-cols-1 gap-8 lg:grid-cols-[1.5fr_1fr] lg:gap-12">
+        <Reveal><div class="glass glass-shine rounded-5xl p-6 sm:p-9"><ContactForm /></div></Reveal>
         <Reveal :delay="120"><ContactInfo /></Reveal>
+      </Container>
+      <Container class="mt-8 lg:mt-12">
+        <Reveal><LocationMap /></Reveal>
       </Container>
     </section>
   </div>

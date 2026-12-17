@@ -1,14 +1,18 @@
-import { projects } from '~/data/projects'
+import { getPublishedProjectBySlug, listPublishedProjects } from '~/repositories/projects'
 
-export const useProjects = (options: { featured?: boolean } = {}) =>
-  useAsyncData(
-    `projects-${options.featured ? 'featured' : 'all'}`,
-    async () => (options.featured ? projects.filter((p) => p.featured) : projects)
-  )
+/** Published projects, newest first. */
+export const usePublishedProjects = (opts: { limit?: number } = {}) => {
+  const client = useSupabaseClient()
+  return useAsyncData(`published-projects-${opts.limit ?? 'all'}`, () => listPublishedProjects(client, opts), {
+    default: () => []
+  })
+}
 
-export const useProject = (slug: MaybeRefOrGetter<string>) =>
-  useAsyncData(
-    `project-${toValue(slug)}`,
-    async () => projects.find((p) => p.slug === toValue(slug)) ?? null,
-    { watch: [() => toValue(slug)] }
+/** One published project by slug (null when missing or unpublished). */
+export const usePublishedProject = (slug: MaybeRefOrGetter<string>) => {
+  const client = useSupabaseClient()
+  return useAsyncData(
+    () => `published-project-${toValue(slug)}`,
+    () => getPublishedProjectBySlug(client, toValue(slug))
   )
+}

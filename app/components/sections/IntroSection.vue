@@ -1,33 +1,35 @@
 <script setup lang="ts">
 const { data: company } = await useCompany()
 
-// Values are drawn from the profile's commitment statement (precision, quality, timely delivery, durability).
+// From the profile's commitment statement.
 const values = ['Precision', 'Quality', 'Timely delivery', 'Durability']
 </script>
 
 <template>
   <section class="py-20 sm:py-28">
-    <Container class="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+    <Container class="grid items-center gap-12 lg:grid-cols-[1fr_0.9fr] lg:gap-20">
       <Reveal>
-        <SectionHeading eyebrow="About Wood Zone" title="Craftsmanship shaped by architectural detail" />
-        <div class="mt-8 space-y-5 leading-relaxed text-charcoal/80">
+        <SectionHeading title="Craftsmanship shaped by architectural detail" />
+        <div class="mt-8 max-w-xl space-y-5 text-lg leading-relaxed text-ink/75">
           <p>{{ company?.summary[0] }}</p>
           <p>{{ company?.summary[1] }}</p>
         </div>
-        <ul class="mt-10 grid grid-cols-2 gap-x-8 gap-y-4 border-t border-stone pt-8">
-          <li v-for="v in values" :key="v" class="flex items-center gap-3 text-sm uppercase tracking-wider text-wood">
-            <span class="h-2 w-2 bg-wood-accent" aria-hidden="true" />{{ v }}
-          </li>
+        <ul class="mt-8 flex flex-wrap gap-2.5">
+          <li v-for="v in values" :key="v" class="glass rounded-full px-4 py-2 text-sm font-medium text-ink/80">{{ v }}</li>
         </ul>
-        <BaseButton to="/about" variant="outline" class="mt-10">Learn more</BaseButton>
+        <div class="mt-9"><BaseButton to="/about" variant="outline">About Wood Zone</BaseButton></div>
       </Reveal>
-      <Reveal :delay="150">
+
+      <Reveal :delay="150" class="relative">
         <img
           src="/images/projects/villa-4/2.jpg"
-          alt="Villa entrance with walnut-toned wood cladding and an olive tree"
+          alt="Wood Zone"
           loading="lazy"
-          class="aspect-[4/5] w-full object-cover"
+          class="aspect-[4/5] w-full rounded-5xl object-cover shadow-[0_30px_80px_-30px_rgb(29_43_69/0.55)]"
         />
+        <div class="glass-dark glass-shine absolute -left-3 bottom-8 rounded-3xl px-5 py-3.5 text-white sm:-left-8">
+          <p class="font-display text-xl">Villas, palaces, commercial buildings</p>
+        </div>
       </Reveal>
     </Container>
   </section>

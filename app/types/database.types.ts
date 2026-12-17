@@ -34,6 +34,58 @@ export type Database = {
         }
         Relationships: []
       }
+      contact_messages: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          ip_hash: string | null
+          message: string
+          name: string
+          notified_at: string | null
+          notify_error: string | null
+          phone: string | null
+          reason: string
+          service: string | null
+          spam_reasons: string[]
+          spam_score: number
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          ip_hash?: string | null
+          message: string
+          name: string
+          notified_at?: string | null
+          notify_error?: string | null
+          phone?: string | null
+          reason: string
+          service?: string | null
+          spam_reasons?: string[]
+          spam_score?: number
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          ip_hash?: string | null
+          message?: string
+          name?: string
+          notified_at?: string | null
+          notify_error?: string | null
+          phone?: string | null
+          reason?: string
+          service?: string | null
+          spam_reasons?: string[]
+          spam_score?: number
+          status?: string
+        }
+        Relationships: []
+      }
       project_media: {
         Row: {
           alt_text: string | null
@@ -142,9 +194,29 @@ export type Database = {
     }
     Functions: {
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      mark_contact_notified: {
+        Args: { p_error: string; p_id: string; p_secret: string }
+        Returns: undefined
+      }
       reorder_project_media: {
         Args: { p_media_ids: string[]; p_project_id: string }
         Returns: undefined
+      }
+      submit_contact_message: {
+        Args: {
+          p_email: string
+          p_ip_hash: string
+          p_message: string
+          p_name: string
+          p_phone: string
+          p_reason: string
+          p_secret: string
+          p_service: string
+          p_spam_reasons: string[]
+          p_spam_score: number
+          p_status: string
+        }
+        Returns: string
       }
     }
     Enums: {

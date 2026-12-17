@@ -5,7 +5,10 @@ const pageTransition = {
   name: 'page',
   mode: 'out-in' as const,
   onBeforeEnter: () => {
-    if (!useRoute().hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+    if (useRoute().hash) return
+    const smooth = useNuxtApp().$lenis
+    if (smooth) smooth.scrollTo(0, { immediate: true, force: true })
+    else window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
   }
 }
 </script>

@@ -18,5 +18,11 @@ export const company: CompanyInfo = {
   group: 'AL Hammam Group, Amman',
   phone: '+962786755559',
   email: 'Info@hammamgroup.net',
-  website: 'www.hammamdesign.com'
+  website: 'www.hammamdesign.com',
+  // Location supplied by the owner: Google Plus Code XR7V+VHJ (8th Cir., Amman), full code 8G3QXR7V+VHJ.
+  // Maps use its exact coordinates so Google drops a single pin instead of running a text search.
+  address: '8th Cir., Amman, Jordan',
+  plusCode: 'XR7V+VHJ',
+  mapsLink: 'https://www.google.com/maps/search/?api=1&query=31.964712,35.843891',
+  mapsEmbed: 'https://www.google.com/maps?q=31.964712,35.843891&z=17&output=embed'
 }

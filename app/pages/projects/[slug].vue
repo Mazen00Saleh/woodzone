@@ -1,55 +1,94 @@
 <script setup lang="ts">
 const route = useRoute()
 const slug = computed(() => String(route.params.slug))
+const { data: project, error } = await usePublishedProject(slug)
 
-const { data: project } = await useProject(slug)
-const { data: all } = await useProjects()
-
+if (error.value) {
+  throw createError({ statusCode: 503, statusMessage: 'Project could not be loaded', fatal: true })
+}
 if (!project.value) {
   throw createError({ statusCode: 404, statusMessage: 'Project not found', fatal: true })
 }
 
-const index = computed(() => (all.value ?? []).findIndex((p) => p.slug === slug.value))
-const prev = computed(() => all.value?.[index.value - 1])
-const next = computed(() => all.value?.[index.value + 1])
+const mediaUrl = useMediaUrl()
+const media = computed(() => (project.value ? sortedMedia(project.value) : []))
+const videos = computed(() => (project.value ? projectVideos(project.value) : []))
+const cover = computed(() => (project.value ? projectCover(project.value) : undefined))
+const hasPhotos = computed(() => media.value.some((m) => m.kind === 'image'))
+
+// A project is usually one showcase video. With a video, the photo (if any) is only its poster;
+// without one, the cover photo becomes the page header image. Every other part is optional.
+const heroImage = computed(() => (videos.value.length ? undefined : cover.value))
+const poster = computed(() => (cover.value ? mediaUrl(cover.value.storage_path) : undefined))
 
 useSeoMeta({
   title: () => `${project.value?.title} | Wood Zone`,
-  description: () => project.value?.summary
+  description: () => project.value?.summary ?? undefined,
+  ogTitle: () => project.value?.title,
+  ogDescription: () => project.value?.summary ?? undefined,
+  ogImage: () => (cover.value ? mediaUrl(cover.value.storage_path) : undefined)
 })
 </script>
 
 <template>
   <div v-if="project">
-    <section class="relative isolate flex min-h-[60vh] items-end overflow-hidden bg-wood">
-      <img :src="project.images[0]?.src" :alt="project.images[0]?.alt" class="absolute inset-0 -z-10 h-full w-full object-cover opacity-80" />
-      <div class="absolute inset-0 -z-10 bg-gradient-to-t from-wood/85 via-transparent to-transparent" />
-      <Container class="pb-12 sm:pb-16">
-        <NuxtLink to="/projects" class="link-underline text-xs uppercase tracking-wider text-stone hover:text-white">← All projects</NuxtLink>
-        <p class="eyebrow mt-6 !text-stone">{{ project.category }}</p>
-        <h1 class="mt-2 text-5xl !text-white sm:text-7xl">{{ project.title }}</h1>
+    <!-- Title band: compact when there is a video to show, a full image header only for photo-only projects -->
+    <section
+      class="relative isolate overflow-hidden rounded-b-4xl bg-gradient-to-br from-dusk-deep via-dusk to-walnut sm:rounded-b-5xl"
+      :class="heroImage ? 'flex min-h-[60vh] items-end' : videos.length ? 'pb-28 pt-32 sm:pb-36 sm:pt-44' : 'pb-16 pt-32 sm:pb-24 sm:pt-44'"
+    >
+      <img
+        v-if="heroImage"
+        :src="mediaUrl(heroImage.storage_path)"
+        :alt="PHOTO_ALT"
+        fetchpriority="high"
+        class="absolute inset-0 -z-20 h-full w-full object-cover"
+      />
+      <div v-if="heroImage" class="absolute inset-0 -z-10 bg-gradient-to-t from-dusk-deep/90 via-dusk/30 to-transparent" />
+      <div class="absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-ember/30 blur-3xl" aria-hidden="true" />
+      <div class="absolute -bottom-32 left-0 -z-10 h-72 w-96 rounded-full bg-sky-deep/25 blur-3xl" aria-hidden="true" />
+      <Container :class="heroImage ? 'pb-12 sm:pb-16' : ''">
+        <NuxtLink to="/projects" class="glass-dark inline-flex rounded-full px-4 py-2 text-sm text-white">All projects</NuxtLink>
+        <h1 class="mt-6 max-w-4xl text-5xl leading-[0.98] !text-white sm:text-7xl">{{ project.title }}</h1>
+        <p v-if="project.summary" class="mt-5 max-w-2xl text-lg leading-relaxed text-white/80">{{ project.summary }}</p>
       </Container>
     </section>
 
-    <section class="py-14 sm:py-20">
-      <Container class="grid gap-12 lg:grid-cols-[1fr_2fr]">
-        <Reveal>
-          <p class="eyebrow mb-4">About this project</p>
-          <p class="leading-relaxed text-charcoal/80">{{ project.summary }}</p>
-          <BaseButton to="/contact" class="mt-8">Discuss a similar project</BaseButton>
-        </Reveal>
-        <Reveal :delay="120">
-          <ProjectGallery :images="project.images" />
-        </Reveal>
+    <!-- The showcase video(s), overlapping the title band -->
+    <section v-if="videos.length" class="relative z-10 -mt-16 pb-12 sm:-mt-24 sm:pb-16">
+      <Container>
+        <div class="mx-auto max-w-5xl space-y-6">
+          <video
+            v-for="(v, i) in videos"
+            :key="v.id"
+            controls
+            playsinline
+            preload="metadata"
+            :poster="i === 0 ? poster : undefined"
+            class="aspect-video w-full rounded-4xl bg-ink object-contain shadow-[0_40px_90px_-30px_rgb(16_26_46/0.7)]"
+            :aria-label="`${project.title}, video${videos.length > 1 ? ` ${i + 1}` : ''}`"
+          >
+            <!-- #t=0.001 makes mobile Safari show the first frame instead of a blank player. -->
+            <source :src="`${mediaUrl(v.storage_path)}#t=0.001`" :type="v.mime_type" />
+            Your browser cannot play this video.
+          </video>
+        </div>
       </Container>
     </section>
 
-    <nav class="border-t border-stone" aria-label="Project navigation">
-      <Container class="flex justify-between py-8 text-sm uppercase tracking-wider">
-        <NuxtLink v-if="prev" :to="`/projects/${prev.slug}`" class="link-underline text-wood hover:text-wood-accent">← {{ prev.title }}</NuxtLink>
-        <span v-else />
-        <NuxtLink v-if="next" :to="`/projects/${next.slug}`" class="link-underline text-wood hover:text-wood-accent">{{ next.title }} →</NuxtLink>
+    <section v-if="hasPhotos" class="pb-16 sm:pb-24" :class="{ 'pt-14 sm:pt-20': !videos.length }">
+      <Container>
+        <ProjectMediaGallery :media="media" :title="project.title" />
       </Container>
-    </nav>
+    </section>
+
+    <section class="pb-16">
+      <Container>
+        <div class="glass glass-shine flex flex-wrap items-center justify-between gap-6 rounded-4xl px-7 py-7 sm:px-10">
+          <p class="font-display text-2xl sm:text-3xl">Planning something similar?</p>
+          <BaseButton to="/contact">Discuss your project</BaseButton>
+        </div>
+      </Container>
+    </section>
   </div>
 </template>

@@ -1,24 +1,45 @@
 <script setup lang="ts">
-import type { Project } from '~/types'
-defineProps<{ project: Project }>()
+import type { ProjectWithMedia } from '~/types/models'
+
+const props = defineProps<{ project: ProjectWithMedia; wide?: boolean }>()
+const mediaUrl = useMediaUrl()
+const cover = computed(() => projectCover(props.project))
+// Projects are mostly a single video: with no photo, the card shows the video's first frame.
+const video = computed(() => (cover.value ? undefined : projectVideos(props.project)[0]))
+const hasVideo = computed(() => projectVideos(props.project).length > 0)
 </script>
 
 <template>
-  <NuxtLink :to="`/projects/${project.slug}`" class="group block">
-    <div class="relative aspect-[4/5] overflow-hidden bg-stone">
-      <img
-        :src="project.images[0]?.src"
-        :alt="project.images[0]?.alt"
-        loading="lazy"
-        class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-      />
-      <div class="absolute inset-0 flex items-end bg-gradient-to-t from-wood/80 via-wood/0 to-transparent p-5 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100">
-        <span class="translate-y-3 text-xs font-medium uppercase tracking-wider text-white transition-transform duration-500 group-hover:translate-y-0 motion-reduce:translate-y-0">View project →</span>
-      </div>
-    </div>
-    <div class="mt-4 flex items-baseline justify-between border-b border-stone pb-3">
-      <h3 class="text-2xl transition-colors duration-300 group-hover:text-wood-accent">{{ project.title }}</h3>
-      <span class="eyebrow">{{ project.category }}</span>
+  <NuxtLink :to="`/projects/${project.slug}`" class="group relative isolate block overflow-hidden rounded-4xl bg-dusk-deep shadow-[0_24px_60px_-30px_rgb(16_26_46/0.7)] transition-transform duration-700 ease-out-expo hover:-translate-y-1.5" :class="wide ? 'aspect-[4/3] sm:aspect-[16/9]' : 'aspect-[4/5]'">
+    <img
+      v-if="cover"
+      :src="mediaUrl(cover.storage_path)"
+      :alt="PHOTO_ALT"
+      loading="lazy"
+      class="absolute inset-0 -z-10 h-full w-full object-cover transition-transform duration-[1200ms] ease-out-expo group-hover:scale-105"
+    />
+    <video
+      v-else-if="video"
+      :src="`${mediaUrl(video.storage_path)}#t=0.5`"
+      preload="metadata"
+      muted
+      playsinline
+      tabindex="-1"
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover transition-transform duration-[1200ms] ease-out-expo group-hover:scale-105"
+    />
+    <div v-else class="absolute inset-0 -z-10 bg-gradient-to-br from-dusk via-dusk-deep to-walnut" />
+
+    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-dusk-deep/55 via-transparent to-transparent" />
+
+    <span v-if="hasVideo" class="glass-dark absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-white">
+      <svg width="9" height="9" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M2 1l7 4-7 4z" /></svg>
+      Video
+    </span>
+
+    <div class="glass-dark glass-shine absolute inset-x-3 bottom-3 rounded-3xl px-5 py-4 text-white">
+      <h3 class="text-xl !text-white sm:text-2xl">{{ project.title }}</h3>
+      <p v-if="project.summary" class="mt-1 line-clamp-2 text-sm leading-relaxed text-white/75">{{ project.summary }}</p>
     </div>
   </NuxtLink>
 </template>

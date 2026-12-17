@@ -1,24 +1,19 @@
 <script setup lang="ts">
-const { data: projects } = await useProjects()
-const category = ref('All')
+const { data: projects, error } = await usePublishedProjects()
 
-const categories = computed(() => [...new Set((projects.value ?? []).map((p) => p.category))])
-const visible = computed(() =>
-  (projects.value ?? []).filter((p) => category.value === 'All' || p.category === category.value)
-)
-
-useSeoMeta({ title: 'Projects | Wood Zone', description: 'Selected exterior woodwork projects by Wood Zone.' })
+useSeoMeta({ title: 'Projects | Wood Zone', description: 'Woodwork projects by Wood Zone.' })
 </script>
 
 <template>
   <div>
-    <PageHeader eyebrow="Selected work" title="Projects" intro="Exterior woodwork on villas and residences, from the Wood Zone company profile." />
-    <section class="py-14 sm:py-20">
+    <PageHeader title="Projects" intro="Interior and exterior woodwork designed, manufactured and installed by Wood Zone." />
+    <section class="pb-16 sm:pb-24">
       <Container>
-        <ProjectFilter v-model="category" :categories="categories" class="mb-10" />
-        <div class="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          <Reveal v-for="(p, i) in visible" :key="p.slug" :delay="(i % 3) * 80">
-            <ProjectCard :project="p" />
+        <p v-if="error" class="text-ink/70">Projects could not be loaded right now. Please try again shortly.</p>
+        <p v-else-if="!projects.length" class="text-ink/70">Projects will appear here soon.</p>
+        <div v-else class="grid gap-6" :class="projectGridClass(projects.length)">
+          <Reveal v-for="(p, i) in projects" :key="p.id" :delay="(i % 3) * 80">
+            <ProjectCard :project="p" :wide="projects.length === 1" />
           </Reveal>
         </div>
       </Container>

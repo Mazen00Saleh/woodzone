@@ -10,20 +10,28 @@ export default defineNuxtConfig({
     types: '~/types/database.types.ts'
   },
   runtimeConfig: {
+    // Server-only secrets (never exposed to the browser). Set via NUXT_R2_* / NUXT_CLOUDFLARE_* in .env.
+    r2: { accountId: '', bucket: 'woodzone-media', accessKeyId: '', secretAccessKey: '' },
+    cloudflareAnalyticsToken: '',
+    // Contact form: shared secret for the database submit function, and the Turnstile secret.
+    contactSecret: '',
+    turnstileSecret: '',
     public: {
+      // Cloudflare Turnstile site key (public by design).
+      turnstileSiteKey: '',
+      // Public address of the R2 bucket (NUXT_PUBLIC_MEDIA_BASE_URL).
+      mediaBaseUrl: 'https://media.woodzonehpl.com',
       // Production domain encoded in QR codes (NUXT_PUBLIC_SITE_URL). Must not change once codes are printed.
       siteUrl: ''
     }
   },
   routeRules: {
     // Admin dashboard runs in the browser only and is never indexed.
-    '/admin/**': { ssr: false, headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
-    // Project pages are reachable via QR codes while the site is closed; keep them out of search results.
-    '/projects/**': { headers: { 'X-Robots-Tag': 'noindex' } }
+    '/admin/**': { ssr: false, headers: { 'X-Robots-Tag': 'noindex, nofollow' } }
   },
   // Tailwind's nesting plugin is not used (and tailwindcss 3.4 does not ship it), so disable it to silence the build warning.
   postcss: { plugins: { 'tailwindcss/nesting': false } },
-  css: ['~/assets/css/main.css'],
+  css: ['lenis/dist/lenis.css', '~/assets/css/main.css'],
   // Folders group components for maintainability; names stay unprefixed (<Container>, <AppHeader>).
   components: [{ path: '~/components', pathPrefix: false }],
   app: {
@@ -37,7 +45,7 @@ export default defineNuxtConfig({
           content:
             'Wood Zone is a Jordanian specialist in interior and exterior woodworking, design, manufacturing and installation.'
         },
-        { name: 'theme-color', content: '#45241a' },
+        { name: 'theme-color', content: '#101a2e' },
         { property: 'og:site_name', content: 'Wood Zone' },
         { property: 'og:type', content: 'website' },
         { property: 'og:title', content: 'Wood Zone | Interior & Exterior Woodworking' },
@@ -49,7 +57,7 @@ export default defineNuxtConfig({
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         {
           rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap'
+          href: 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Instrument+Sans:wght@400..600&family=Inter:wght@400;500;600&display=swap'
         }
       ]
     }

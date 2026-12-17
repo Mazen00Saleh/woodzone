@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Subtle fade/slide-in on scroll (fade only when the user prefers reduced motion). Content is visible on the server and without JS;
+// Fade, rise and soft-focus pull as content scrolls into view. Content is visible on the server and without JS;
 // it is only hidden after mount, and only when it starts below the fold.
 const props = withDefaults(defineProps<{ delay?: number }>(), { delay: 0 })
 const el = ref<HTMLElement>()
@@ -17,7 +17,7 @@ onMounted(() => {
         io.disconnect()
       }
     },
-    { threshold: 0.12 }
+    { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
   )
   io.observe(node)
   onBeforeUnmount(() => io.disconnect())
@@ -27,8 +27,8 @@ onMounted(() => {
 <template>
   <div
     ref="el"
-    class="transition-all duration-700 ease-out"
-    :class="hidden ? 'translate-y-6 opacity-0 motion-reduce:translate-y-0' : 'translate-y-0 opacity-100'"
+    class="transition-[opacity,transform,filter] duration-[1100ms] ease-out-expo"
+    :class="hidden ? 'translate-y-10 opacity-0 blur-[10px]' : 'translate-y-0 opacity-100 blur-none'"
     :style="{ transitionDelay: `${props.delay}ms` }"
   >
     <slot />

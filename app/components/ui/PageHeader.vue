@@ -3,11 +3,11 @@ defineProps<{ eyebrow?: string; title: string; intro?: string }>()
 </script>
 
 <template>
-  <section class="border-b border-stone bg-ivory py-16 sm:py-24">
+  <section class="pb-10 pt-32 sm:pb-14 sm:pt-44">
     <Container>
       <p v-if="eyebrow" class="eyebrow mb-4">{{ eyebrow }}</p>
-      <h1 class="max-w-3xl text-4xl sm:text-6xl">{{ title }}</h1>
-      <p v-if="intro" class="mt-6 max-w-2xl text-lg leading-relaxed text-charcoal/75">{{ intro }}</p>
+      <h1 class="max-w-4xl text-5xl leading-[0.98] sm:text-7xl">{{ title }}</h1>
+      <p v-if="intro" class="mt-6 max-w-xl text-lg leading-relaxed text-ink/70">{{ intro }}</p>
     </Container>
   </section>
 </template>

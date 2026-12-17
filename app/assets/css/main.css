@@ -3,31 +3,105 @@
 @tailwind utilities;
 
 @layer base {
-  html { scroll-behavior: smooth; }
-  body { @apply bg-ivory font-sans text-charcoal antialiased; }
-  h1, h2, h3 { @apply font-display text-wood; }
-  :focus-visible { @apply outline outline-2 outline-offset-2 outline-wood-accent; }
-  /* Reduced motion: keep gentle opacity fades, drop movement (slides, zoom, animated scrolling). */
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .group img { transform: none !important; }
+  :root { --ease: cubic-bezier(0.16, 1, 0.3, 1); }
+  /* Lenis (app/plugins/smooth-scroll.client.ts) handles smooth scrolling; native smooth-scroll would fight it. */
+  html { scroll-behavior: auto; }
+  body { @apply bg-limestone font-sans text-ink antialiased; }
+  /* Luminous backdrop behind everything: the glass panels refract this. Fixed so it never scrolls or repaints. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(60% 45% at 8% 0%, rgb(191 214 243 / 0.95), transparent 70%),
+      radial-gradient(45% 40% at 96% 12%, rgb(242 167 101 / 0.45), transparent 70%),
+      radial-gradient(70% 55% at 50% 105%, rgb(110 155 224 / 0.28), transparent 70%),
+      linear-gradient(180deg, #f4f1ea, #ece6db);
   }
+  h1, h2, h3 { @apply font-display font-semibold tracking-tight text-ink; letter-spacing: -0.03em; }
+  /* Scrollbars: thin, rounded and tinted to the palette instead of the browser default. */
+  * { scrollbar-width: thin; scrollbar-color: rgb(94 126 184 / 0.55) transparent; }
+  @supports not (scrollbar-color: auto) {
+    *::-webkit-scrollbar { width: 10px; height: 10px; }
+    *::-webkit-scrollbar-track { background: transparent; }
+    *::-webkit-scrollbar-thumb { background: rgb(94 126 184 / 0.55); border-radius: 9999px; border: 3px solid transparent; background-clip: content-box; }
+    *::-webkit-scrollbar-thumb:hover { background: rgb(94 126 184 / 0.8); background-clip: content-box; }
+  }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-dusk; }
+  /* Dashboard keeps plain headings and its own opaque background. */
+  .admin-ui :is(h1, h2, h3) { @apply font-sans text-charcoal; letter-spacing: normal; }
 }
 
 @layer components {
-  .nav-link { @apply relative text-sm uppercase tracking-wider text-charcoal/70 transition-colors duration-300 hover:text-wood; }
-  .nav-link::after { content: ''; @apply absolute -bottom-1.5 left-0 h-px w-full origin-left scale-x-0 bg-wood transition-transform duration-300; }
-  .nav-link:hover::after, .nav-link[aria-current='page']::after { @apply scale-x-100; }
+  /* Liquid glass: frosted blur, a rim of light, a soft inner highlight, and depth below.
+     .glass is for light backgrounds, .glass-dark for photos and dark gradients. */
+  .glass {
+    background: linear-gradient(135deg, rgb(255 255 255 / 0.62), rgb(255 255 255 / 0.2) 55%, rgb(255 255 255 / 0.4));
+    -webkit-backdrop-filter: blur(22px) saturate(170%);
+    backdrop-filter: blur(22px) saturate(170%);
+    border: 1px solid rgb(255 255 255 / 0.6);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.9),
+      inset 0 -1px 1px rgb(255 255 255 / 0.25),
+      0 18px 50px -22px rgb(29 43 69 / 0.4);
+  }
+  /* Denser glass for UI that sits over photos and must stay readable (the navigation). */
+  .glass-strong {
+    background: linear-gradient(135deg, rgb(255 255 255 / 0.93), rgb(255 255 255 / 0.8) 55%, rgb(255 255 255 / 0.9));
+    -webkit-backdrop-filter: blur(26px) saturate(180%);
+    backdrop-filter: blur(26px) saturate(180%);
+    border: 1px solid rgb(255 255 255 / 0.7);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.95), 0 18px 50px -20px rgb(16 26 46 / 0.55);
+  }
+  .glass-dark {
+    background: linear-gradient(135deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.06) 55%, rgb(255 255 255 / 0.12));
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid rgb(255 255 255 / 0.25);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.4),
+      inset 0 -1px 1px rgb(255 255 255 / 0.08),
+      0 24px 60px -26px rgb(0 0 0 / 0.65);
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass, .glass-strong { background: rgb(255 255 255 / 0.92); }
+    .glass-dark { background: rgb(16 26 46 / 0.88); }
+  }
+  /* A soft specular highlight sweeping the top-left corner, as on real glass. */
+  .glass-shine { position: relative; }
+  /* Light that follows the pointer across the glass (position set by app/plugins/glass-light.client.ts). */
+  .glass-shine::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.6s var(--ease);
+    background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), rgb(255 255 255 / 0.5), transparent 70%);
+    mix-blend-mode: overlay;
+  }
+  .glass-shine:hover::after { opacity: 1; }
+  .glass-shine::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(120% 90% at 0% 0%, rgb(255 255 255 / 0.5), transparent 45%);
+    mix-blend-mode: overlay;
+  }
+
+  .nav-link { @apply relative rounded-full px-4 py-2 text-sm font-medium text-ink/70 transition-[color,background-color] duration-500 ease-out-expo hover:bg-white/60 hover:text-ink; }
+  .nav-link[aria-current='page'] { @apply bg-white/70 text-ink; }
   .link-underline { @apply underline decoration-transparent underline-offset-4 transition-colors duration-300 hover:decoration-current; }
-  .eyebrow { @apply text-xs font-medium uppercase tracking-wide2 text-wood-accent; }
+  /* Small label: sentence case, quiet. */
+  .eyebrow { @apply text-sm font-medium text-dusk/60; }
 }
 
-/* Page transition: soft fade with a slight upward drift */
-.page-enter-active { transition: opacity 0.5s ease-out, transform 0.5s ease-out; }
-.page-leave-active { transition: opacity 0.25s ease-in, transform 0.25s ease-in; }
-.page-enter-from { opacity: 0; transform: translateY(14px); }
-.page-leave-to { opacity: 0; transform: translateY(-6px); }
-
-@media (prefers-reduced-motion: reduce) {
-  .page-enter-from, .page-leave-to { transform: none; }
-}
+/* Page transition: the old page leaves quickly, the new one eases in with a soft focus pull. */
+.page-leave-active { transition: opacity 0.2s ease-in, filter 0.2s ease-in; }
+.page-enter-active { transition: opacity 0.9s var(--ease), transform 0.9s var(--ease), filter 0.9s var(--ease); }
+.page-enter-from { opacity: 0; transform: translateY(26px); filter: blur(8px); }
+.page-leave-to { opacity: 0; filter: blur(6px); }

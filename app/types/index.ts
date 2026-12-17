@@ -13,6 +13,11 @@ export interface CompanyInfo {
   phone: string
   email: string
   website: string
+  /** Street-style address and its Google Plus Code. */
+  address: string
+  plusCode: string
+  mapsLink: string
+  mapsEmbed: string
 }
 
 export interface Service {
@@ -23,24 +28,11 @@ export interface Service {
   image?: string
 }
 
-export interface ProjectImage {
-  src: string
-  alt: string
-}
-
-export interface Project {
-  slug: string
-  title: string
-  category: 'Villa'
-  summary: string
-  images: ProjectImage[]
-  featured: boolean
-}
-
 export interface ContactPayload {
   name: string
   email: string
   phone: string
   service: string
+  reason: string
   message: string
 }

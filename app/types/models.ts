@@ -16,16 +16,3 @@ export type ProjectUpdateInput = Pick<
   TablesUpdate<'projects'>,
   'title' | 'slug' | 'summary' | 'description' | 'is_published' | 'cover_media_id'
 >
-
-export const MEDIA_BUCKET = 'project-media'
-/** Per-file upload limit; matches the bucket setting (Supabase Free plan). */
-export const MAX_UPLOAD_BYTES = 50 * 1024 * 1024
-export const ACCEPTED_MEDIA_TYPES = [
-  'image/jpeg',
-  'image/png',
-  'image/webp',
-  'image/avif',
-  'video/mp4',
-  'video/webm',
-  'video/quicktime'
-] as const

@@ -11,43 +11,39 @@ useSeoMeta({ title: 'About | Wood Zone', description: company.value?.summary[0] 
 
 <template>
   <div>
-    <PageHeader eyebrow="About" title="Wood Zone" :intro="company?.summary[0]" />
+    <PageHeader title="About Wood Zone" :intro="company?.summary[0]" />
 
-    <section class="py-16 sm:py-24">
-      <Container class="grid gap-12 lg:grid-cols-2 lg:gap-20">
-        <Reveal class="space-y-5 leading-relaxed text-charcoal/80">
+    <section class="py-10 sm:py-16">
+      <Container class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        <Reveal class="space-y-5 text-lg leading-relaxed text-ink/75">
           <p>{{ company?.summary[1] }}</p>
           <p>{{ company?.summary[2] }}</p>
         </Reveal>
         <Reveal :delay="120">
-          <img
-            src="/images/projects/villa-8/2.jpg"
-            alt="Villa terrace with dark canopy and glass pool"
-            loading="lazy"
-            class="aspect-[4/3] w-full object-cover"
-          />
+          <img src="/images/projects/villa-8/2.jpg" alt="Wood Zone" loading="lazy" class="aspect-[4/3] w-full rounded-5xl object-cover shadow-[0_30px_80px_-30px_rgb(29_43_69/0.55)]" />
         </Reveal>
       </Container>
     </section>
 
-    <section class="bg-stone-light py-16 sm:py-24">
+    <section class="py-16 sm:py-24">
       <Container>
-        <Reveal><SectionHeading eyebrow="Our commitment" title="Aesthetics, functionality and durability" /></Reveal>
-        <Reveal :delay="80"><p class="mt-8 max-w-3xl text-lg leading-relaxed text-charcoal/80">{{ company?.commitment }}</p></Reveal>
-        <dl class="mt-14 grid gap-px bg-stone sm:grid-cols-2 lg:grid-cols-4">
-          <Reveal v-for="(v, i) in values" :key="v.title" :delay="i * 70" class="bg-stone-light py-2 sm:px-6 sm:first:pl-0">
-            <dt class="font-display text-3xl text-wood">{{ v.title }}</dt>
-            <dd class="mt-3 text-sm leading-relaxed text-charcoal/75">{{ v.text }}</dd>
+        <Reveal><SectionHeading title="Aesthetics, functionality and durability" /></Reveal>
+        <Reveal :delay="80"><p class="mt-6 max-w-3xl text-lg leading-relaxed text-ink/75">{{ company?.commitment }}</p></Reveal>
+        <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <Reveal v-for="(v, i) in values" :key="v.title" :delay="i * 70">
+            <div class="glass glass-shine h-full rounded-4xl p-6">
+              <h3 class="text-2xl">{{ v.title }}</h3>
+              <p class="mt-3 leading-relaxed text-ink/65">{{ v.text }}</p>
+            </div>
           </Reveal>
-        </dl>
+        </div>
       </Container>
     </section>
 
-    <section class="py-16 sm:py-24">
-      <Container class="max-w-3xl">
+    <section class="pb-8 pt-4 sm:pb-12">
+      <Container>
         <Reveal>
-          <p class="eyebrow mb-4">The group</p>
-          <p class="font-display text-3xl leading-snug text-wood sm:text-4xl">{{ company?.groupProfile }}</p>
+          <p class="max-w-4xl font-display text-3xl leading-snug tracking-tight text-dusk sm:text-4xl">{{ company?.groupProfile }}</p>
         </Reveal>
       </Container>
     </section>
