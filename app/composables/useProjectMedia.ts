@@ -5,7 +5,7 @@ export type UploadTask = {
   id: string
   name: string
   kind: MediaKind
-  status: 'preparing' | 'uploading' | 'saving' | 'done' | 'error'
+  status: 'preparing' | 'converting' | 'uploading' | 'saving' | 'done' | 'error'
   progress: number
   message?: string
 }
@@ -60,6 +60,14 @@ export function useProjectMedia(projectId: string, initialMedia: ProjectMediaRec
 
       if (task.kind === 'image') {
         const out = await resavePhoto(file)
+        blob = out.blob
+        mime = out.mime
+        width = out.width
+        height = out.height
+      } else if (task.kind === 'video') {
+        // Every video is stored as a standard MP4, whatever the camera or phone produced.
+        update(task.id, { status: 'converting', progress: 0 })
+        const out = await toMp4(file, (f) => update(task.id, { progress: f }))
         blob = out.blob
         mime = out.mime
         width = out.width

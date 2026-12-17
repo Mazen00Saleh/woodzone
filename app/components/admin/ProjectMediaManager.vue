@@ -106,7 +106,7 @@ const smallBtn = 'rounded-md border border-stone bg-white px-2.5 py-1.5 text-xs 
         <button type="button" class="rounded-md bg-wood px-3 py-1.5 text-sm font-medium text-white hover:bg-wood-light" @click="videoInput?.click()">Choose video</button>
       </div>
       <input ref="videoInput" type="file" class="sr-only" tabindex="-1" :accept="VIDEO_TYPES.join(',')" @change="pick($event, true)" />
-      <p class="mt-1.5 text-[11px] text-charcoal/45">MP4, WebM or MOV, up to 500 MB. Replacing keeps the old video until the new one has uploaded.</p>
+      <p class="mt-1.5 text-[11px] text-charcoal/45">Any common video format (MP4, MOV, WebM), up to 500 MB. It is converted to MP4 so it plays everywhere. Replacing keeps the old video until the new one has uploaded.</p>
     </div>
 
     <!-- Photos -->
@@ -165,7 +165,7 @@ const smallBtn = 'rounded-md border border-stone bg-white px-2.5 py-1.5 text-xs 
         </div>
       </div>
       <p v-else-if="photos.length > 1" class="mt-1.5 text-[11px] text-charcoal/45">Click a photo to edit it. Drag photos to change their order.</p>
-      <p class="mt-1.5 text-[11px] text-charcoal/45">JPEG, PNG, WebP or AVIF. Photos are resized (up to 2400 px) and stripped of location data.</p>
+      <p class="mt-1.5 text-[11px] text-charcoal/45">JPEG, PNG, WebP or AVIF.</p>
     </div>
 
     <!-- Upload progress -->
@@ -178,9 +178,9 @@ const smallBtn = 'rounded-md border border-stone bg-white px-2.5 py-1.5 text-xs 
             <button type="button" class="text-charcoal/60 underline" @click="dismissUpload(u.id)">Dismiss</button>
           </span>
           <span v-else-if="u.status === 'done'" class="shrink-0 text-emerald-700">Uploaded</span>
-          <span v-else class="shrink-0 tabular-nums text-charcoal/60">{{ u.status === 'preparing' ? 'Preparing…' : u.status === 'saving' ? 'Saving…' : `${Math.round(u.progress * 100)}%` }}</span>
+          <span v-else class="shrink-0 tabular-nums text-charcoal/60">{{ u.status === 'preparing' ? 'Preparing…' : u.status === 'converting' ? `Converting ${Math.round(u.progress * 100)}%` : u.status === 'saving' ? 'Saving…' : `${Math.round(u.progress * 100)}%` }}</span>
         </div>
-        <div v-if="u.status === 'uploading' || u.status === 'preparing' || u.status === 'saving'" class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-stone-light" role="progressbar" :aria-valuenow="Math.round(u.progress * 100)" aria-valuemin="0" aria-valuemax="100">
+        <div v-if="u.status === 'uploading' || u.status === 'converting' || u.status === 'preparing' || u.status === 'saving'" class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-stone-light" role="progressbar" :aria-valuenow="Math.round(u.progress * 100)" aria-valuemin="0" aria-valuemax="100">
           <div class="h-full rounded-full bg-wood transition-[width] duration-200" :style="{ width: `${u.status === 'preparing' ? 4 : Math.round(u.progress * 100)}%` }" />
         </div>
         <p v-if="u.message" class="mt-1.5 text-red-700">{{ u.message }}</p>

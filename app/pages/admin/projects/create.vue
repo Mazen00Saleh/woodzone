@@ -58,12 +58,11 @@ async function onSubmit(values: ProjectFormInput) {
       <section class="space-y-4 rounded-xl border border-stone bg-white p-4 sm:p-5">
         <div>
           <h2 class="text-sm font-semibold">Video</h2>
-          <p class="mb-2 mt-0.5 text-[11px] text-charcoal/50">The project’s showcase video. It uploads when you create the project. MP4, WebM or MOV, up to 500 MB.</p>
+          <p class="mb-2 mt-0.5 text-[11px] text-charcoal/50">The project’s showcase video. It uploads when you create the project. Any common format (MP4, MOV, WebM), up to 500 MB. It is converted to MP4 so it plays everywhere.</p>
           <StagedFiles v-model="stagedVideo" kind="video" label="Choose video" />
         </div>
         <div>
           <h2 class="text-sm font-semibold">Photos <span class="font-normal text-charcoal/45">(optional)</span></h2>
-          <p class="mb-2 mt-0.5 text-[11px] text-charcoal/50">Resized and stripped of location data before upload.</p>
           <StagedFiles v-model="stagedPhotos" kind="image" multiple label="Choose photos" />
         </div>
       </section>

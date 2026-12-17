@@ -8,8 +8,6 @@ export const MEDIA_TYPES: Record<string, { kind: 'image' | 'video'; ext: string 
   'image/webp': { kind: 'image', ext: 'webp' },
   'image/avif': { kind: 'image', ext: 'avif' },
   'video/mp4': { kind: 'video', ext: 'mp4' },
-  'video/webm': { kind: 'video', ext: 'webm' },
-  'video/quicktime': { kind: 'video', ext: 'mov' }
 }
 
 export const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
