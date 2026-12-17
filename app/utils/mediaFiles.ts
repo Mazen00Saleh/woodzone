@@ -27,8 +27,10 @@ export type FileCheck = { ok: true; kind: MediaKind } | { ok: false; message: st
 
 /** Checks a chosen file before any work is done on it. */
 export const checkMediaFile = (file: File): FileCheck => {
-  const type = file.type.toLowerCase()
   const name = file.name.toLowerCase()
+  // Some systems (notably Windows for .mov) report no type, so fall back to the extension.
+  const byExt: Record<string, string> = { mp4: 'video/mp4', m4v: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm' }
+  const type = file.type.toLowerCase() || byExt[name.split('.').pop() ?? ''] || ''
   if (/\.(heic|heif)$/.test(name) || type === 'image/heic' || type === 'image/heif') {
     return { ok: false, message: 'HEIC photos are not supported. Save or export the photo as JPEG first (on iPhone: Settings → Camera → Formats → Most Compatible).' }
   }
