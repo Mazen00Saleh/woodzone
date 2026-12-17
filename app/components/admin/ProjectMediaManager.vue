@@ -82,9 +82,9 @@ const smallBtn = 'rounded-md border border-stone bg-white px-2.5 py-1.5 text-xs 
     <div>
       <h3 class="text-sm font-semibold">Video</h3>
       <div v-if="videos.length" class="mt-2 space-y-2">
-        <div v-for="v in videos" :key="v.id" class="flex items-center gap-3 rounded-lg border border-stone bg-white p-2">
+        <div v-for="v in videos" :key="v.id" class="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border border-stone bg-white p-2">
           <video :src="`${mediaUrl(v.storage_path)}#t=0.5`" preload="metadata" muted playsinline class="aspect-video w-32 shrink-0 rounded bg-charcoal object-cover" />
-          <div class="min-w-0 flex-1 text-xs text-charcoal/60">
+          <div class="min-w-0 flex-1 basis-24 text-xs text-charcoal/60">
             <p class="font-medium text-charcoal/80">Project video</p>
             <p>{{ v.size_bytes ? formatBytes(v.size_bytes) : 'Video' }}</p>
           </div>
@@ -111,7 +111,7 @@ const smallBtn = 'rounded-md border border-stone bg-white px-2.5 py-1.5 text-xs 
 
     <!-- Photos -->
     <div>
-      <div class="flex items-center justify-between">
+      <div class="flex flex-wrap items-center justify-between gap-2">
         <h3 class="text-sm font-semibold">Photos <span class="font-normal text-charcoal/45">(optional)</span></h3>
         <button type="button" :class="smallBtn" @click="photoInput?.click()">Add photos</button>
         <input ref="photoInput" type="file" multiple class="sr-only" tabindex="-1" :accept="IMAGE_TYPES.join(',')" @change="pick($event, false)" />

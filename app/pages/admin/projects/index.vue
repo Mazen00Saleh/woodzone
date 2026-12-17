@@ -46,23 +46,23 @@ const loading = computed(() => status.value === 'pending' || status.value === 'i
       <table v-else class="w-full text-left text-sm">
         <thead class="border-b border-stone bg-[#faf9f7] text-xs uppercase tracking-wider text-charcoal/50">
           <tr>
-            <th scope="col" class="px-5 py-3 font-medium">Project</th>
-            <th scope="col" class="px-5 py-3 font-medium">Status</th>
+            <th scope="col" class="px-3 py-3 font-medium sm:px-5">Project</th>
+            <th scope="col" class="px-3 py-3 font-medium sm:px-5">Status</th>
             <th scope="col" class="hidden px-5 py-3 font-medium sm:table-cell">Media</th>
             <th scope="col" class="hidden px-5 py-3 font-medium md:table-cell">Last edited</th>
-            <th scope="col" class="px-5 py-3"><span class="sr-only">Actions</span></th>
+            <th scope="col" class="px-3 py-3 sm:px-5"><span class="sr-only">Actions</span></th>
           </tr>
         </thead>
         <tbody class="divide-y divide-stone">
           <tr v-for="p in projects" :key="p.id">
-            <td class="px-5 py-4">
-              <p class="font-medium">{{ p.title }}</p>
-              <p class="mt-0.5 text-xs text-charcoal/50">/projects/{{ p.slug }}</p>
+            <td class="max-w-0 px-3 py-4 sm:max-w-none sm:px-5">
+              <p class="truncate font-medium">{{ p.title }}</p>
+              <p class="mt-0.5 truncate text-xs text-charcoal/50">/projects/{{ p.slug }}</p>
             </td>
-            <td class="px-5 py-4"><StatusBadge :published="p.is_published" /></td>
+            <td class="max-w-0 px-3 py-4 sm:max-w-none sm:px-5"><StatusBadge :published="p.is_published" /></td>
             <td class="hidden px-5 py-4 tabular-nums text-charcoal/70 sm:table-cell">{{ p.media_count }}</td>
             <td class="hidden px-5 py-4 text-charcoal/70 md:table-cell">{{ formatAdminDate(p.updated_at) }}</td>
-            <td class="px-5 py-4 text-right">
+            <td class="px-3 py-4 text-right sm:px-5">
               <NuxtLink :to="`/admin/projects/${p.id}/edit`" class="font-medium text-wood hover:underline" :aria-label="`Edit ${p.title}`">Edit</NuxtLink>
             </td>
           </tr>

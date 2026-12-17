@@ -121,14 +121,14 @@ async function onDelete() {
       </p>
       <p v-if="uploadProblem" class="mt-4 rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-900" role="alert">{{ uploadProblem }}</p>
 
-      <div class="mt-5 grid items-start gap-4 xl:grid-cols-2">
-        <section class="rounded-xl border border-stone bg-white p-4 sm:p-5">
+      <div class="mt-5 grid grid-cols-1 items-start gap-4 xl:grid-cols-2">
+        <section class="min-w-0 rounded-xl border border-stone bg-white p-4 sm:p-5">
           <h2 class="mb-3 text-sm font-semibold">Details</h2>
           <ProjectForm mode="edit" :initial="initial" :error-message="errorMessage" @submit="onSubmit" />
         </section>
 
-        <div class="space-y-4">
-          <section class="rounded-xl border border-stone bg-white p-4 sm:p-5">
+        <div class="min-w-0 space-y-4">
+          <section class="min-w-0 rounded-xl border border-stone bg-white p-4 sm:p-5">
             <h2 class="mb-3 text-sm font-semibold">Media</h2>
             <ProjectMediaManager
               :project-id="project.id"
@@ -139,7 +139,7 @@ async function onDelete() {
             />
           </section>
 
-          <section class="rounded-xl border border-stone bg-white p-4 sm:p-5">
+          <section class="min-w-0 rounded-xl border border-stone bg-white p-4 sm:p-5">
             <h2 class="mb-3 text-sm font-semibold">QR code</h2>
             <QrPanel :token="project.qr_token" :slug="project.slug" :title="project.title" :published="project.is_published" />
           </section>
