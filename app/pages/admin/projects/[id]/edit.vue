@@ -18,6 +18,14 @@ const errorMessage = ref('')
 const arrivedFromCreate = route.query.created === '1'
 const uploadProblem = ref('')
 
+// Leaving mid-upload would lose the file, so ask first (both for links in the dashboard and for closing the tab).
+onBeforeRouteLeave(() => !uploading.value || window.confirm('Files are still uploading. If you leave now, they may not be saved. Leave anyway?'))
+const warnBeforeUnload = (e: BeforeUnloadEvent) => {
+  if (uploading.value) e.preventDefault()
+}
+onMounted(() => window.addEventListener('beforeunload', warnBeforeUnload))
+onBeforeUnmount(() => window.removeEventListener('beforeunload', warnBeforeUnload))
+
 const initial = computed<ProjectFormInput | undefined>(() =>
   project.value
     ? {
@@ -152,7 +160,7 @@ async function onDelete() {
           <p class="text-xs text-charcoal/60">Permanently removes it, its video and photos, and stops its QR code from working.</p>
           <p v-if="deleteError" class="mt-1 text-xs text-red-700" role="alert">{{ deleteError }}</p>
         </div>
-        <button type="button" class="rounded-md border border-red-300 px-3 py-1.5 text-sm font-medium text-red-800 hover:bg-red-50" @click="confirm?.open()">Delete…</button>
+        <button type="button" class="rounded-md border border-red-300 px-3 py-1.5 text-sm font-medium text-red-800 hover:bg-red-50 disabled:opacity-60" :disabled="uploading" @click="confirm?.open()">Delete…</button>
       </div>
 
       <ConfirmDialog

@@ -42,8 +42,6 @@ export type Database = {
           ip_hash: string | null
           message: string
           name: string
-          notified_at: string | null
-          notify_error: string | null
           phone: string | null
           reason: string
           service: string | null
@@ -59,8 +57,6 @@ export type Database = {
           ip_hash?: string | null
           message: string
           name: string
-          notified_at?: string | null
-          notify_error?: string | null
           phone?: string | null
           reason: string
           service?: string | null
@@ -75,8 +71,6 @@ export type Database = {
           ip_hash?: string | null
           message?: string
           name?: string
-          notified_at?: string | null
-          notify_error?: string | null
           phone?: string | null
           reason?: string
           service?: string | null
@@ -194,10 +188,6 @@ export type Database = {
     }
     Functions: {
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
-      mark_contact_notified: {
-        Args: { p_error: string; p_id: string; p_secret: string }
-        Returns: undefined
-      }
       reorder_project_media: {
         Args: { p_media_ids: string[]; p_project_id: string }
         Returns: undefined
