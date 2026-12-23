@@ -2,7 +2,7 @@ import type { ContactPayload } from '~/types'
 
 export type ContactResult = { ok: true } | { ok: false; message: string }
 
-/** Sends the enquiry to our own server route, which runs the spam checks, saves it and emails the team. */
+/** Sends the enquiry to our own server route, which runs the spam checks and saves it for the dashboard. */
 export const useContactSubmit = () => {
   const submitting = ref(false)
   const startedAt = Date.now() // when the visitor opened the form (a very fast submit is rejected as a bot)

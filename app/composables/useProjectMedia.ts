@@ -203,7 +203,7 @@ export function useProjectMedia(projectId: string, initialMedia: ProjectMediaRec
   const effectiveCoverId = computed(
     () => items.value.find((m) => m.id === coverId.value && m.kind === 'image')?.id ?? (items.value.some((m) => m.kind === 'video') ? null : (items.value.find((m) => m.kind === 'image')?.id ?? null))
   )
-  const uploading = computed(() => uploads.value.some((u) => u.status === 'preparing' || u.status === 'uploading' || u.status === 'saving'))
+  const uploading = computed(() => uploads.value.some((u) => u.status !== 'done' && u.status !== 'error'))
 
   return { items, videos, photos, coverId, effectiveCoverId, uploads, uploading, errorMessage, addFiles, dismissUpload, remove, setCover, reorderPhotos }
 }

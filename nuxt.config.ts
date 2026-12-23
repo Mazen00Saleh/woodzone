@@ -29,6 +29,21 @@ export default defineNuxtConfig({
     // Admin dashboard runs in the browser only and is never indexed.
     '/admin/**': { ssr: false, headers: { 'X-Robots-Tag': 'noindex, nofollow' } }
   },
+  // Security headers for the live site (left out in development, where they would block Nuxt's dev tools).
+  // The Content-Security-Policy is added per page in server/plugins/csp.ts because it carries a one-time code.
+  $production: {
+    routeRules: {
+      '/**': {
+        headers: {
+          'Strict-Transport-Security': 'max-age=31536000',
+          'X-Content-Type-Options': 'nosniff',
+          'X-Frame-Options': 'DENY',
+          'Referrer-Policy': 'strict-origin-when-cross-origin',
+          'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()'
+        }
+      }
+    }
+  },
   // Tailwind's nesting plugin is not used (and tailwindcss 3.4 does not ship it), so disable it to silence the build warning.
   postcss: { plugins: { 'tailwindcss/nesting': false } },
   css: ['lenis/dist/lenis.css', '~/assets/css/main.css'],
