@@ -21,12 +21,37 @@ const hasPhotos = computed(() => media.value.some((m) => m.kind === 'image'))
 const heroImage = computed(() => (videos.value.length ? undefined : cover.value))
 const poster = computed(() => (cover.value ? mediaUrl(cover.value.storage_path) : undefined))
 
-useSeoMeta({
-  title: () => `${project.value?.title} | Wood Zone`,
-  description: () => project.value?.summary ?? undefined,
-  ogTitle: () => project.value?.title,
-  ogDescription: () => project.value?.summary ?? undefined,
-  ogImage: () => (cover.value ? mediaUrl(cover.value.storage_path) : undefined)
+const siteUrl = useSiteUrl()
+usePageSeo(() => {
+  const title = project.value?.title ?? ''
+  const path = `/projects/${slug.value}`
+  // Without a summary, still give each project a description of its own.
+  const description =
+    project.value?.summary ||
+    `${title}: ${videos.value.length ? 'watch the video of' : 'see photos of'} this project by Wood Zone, specialists in interior and exterior woodwork in Jordan.`
+
+  const schema: Record<string, unknown>[] = [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Projects', item: siteUrl('/projects') },
+        { '@type': 'ListItem', position: 2, name: title, item: siteUrl(path) }
+      ]
+    }
+  ]
+  // Google needs a picture to show a video in its results, so this only applies once a cover photo is chosen.
+  const video = videos.value[0]
+  if (video && poster.value) {
+    schema.push({
+      '@type': 'VideoObject',
+      name: title,
+      description,
+      thumbnailUrl: [poster.value],
+      uploadDate: video.created_at,
+      contentUrl: mediaUrl(video.storage_path)
+    })
+  }
+  return { title: `${title} | Wood Zone`, description, path, image: poster.value, schema }
 })
 </script>
 

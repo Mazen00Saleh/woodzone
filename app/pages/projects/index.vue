@@ -1,7 +1,11 @@
 <script setup lang="ts">
 const { data: projects, error } = await usePublishedProjects()
 
-useSeoMeta({ title: 'Projects | Wood Zone', description: 'Woodwork projects by Wood Zone.' })
+usePageSeo({
+  title: 'Projects | Wood Zone',
+  description: 'See villas and other projects with interior and exterior woodwork designed, manufactured and installed by Wood Zone in Jordan.',
+  path: '/projects'
+})
 </script>
 
 <template>
