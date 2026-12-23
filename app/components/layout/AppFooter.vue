@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { mainNav } from '~/data/navigation'
+import { legalNav, mainNav } from '~/data/navigation'
 
 const { data: company } = await useCompany()
 </script>
@@ -31,7 +31,12 @@ const { data: company } = await useCompany()
           </ul>
         </div>
       </div>
-      <div class="border-t border-white/10 px-7 py-5 text-sm text-white/45 sm:px-12">© {{ new Date().getFullYear() }} {{ company?.name }}</div>
+      <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-white/10 px-7 py-5 text-sm sm:px-12">
+        <p class="text-white/45">© {{ new Date().getFullYear() }} {{ company?.name }}</p>
+        <ul class="flex flex-wrap gap-x-6 gap-y-2">
+          <li v-for="item in legalNav" :key="item.to"><NuxtLink :to="item.to" class="link-underline text-white/70 hover:text-white">{{ item.label }}</NuxtLink></li>
+        </ul>
+      </div>
     </div>
   </footer>
 </template>

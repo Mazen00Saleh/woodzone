@@ -15,7 +15,12 @@ const values = [
 ]
 const groupFields = ['Real estate development and construction', 'Professional services', 'Capital investments']
 
-useSeoMeta({ title: 'About | Wood Zone', description: company.value?.summary[0] })
+usePageSeo({
+  title: 'About | Wood Zone',
+  description:
+    'Wood Zone is a Jordanian woodworking company, part of AL Hammam Group in Amman. We design, make and install woodwork, laboratories and partitions.',
+  path: '/about'
+})
 </script>
 
 <template>

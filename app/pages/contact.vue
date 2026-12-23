@@ -1,5 +1,9 @@
 <script setup lang="ts">
-useSeoMeta({ title: 'Contact | Wood Zone', description: 'Speak with the Wood Zone team about your woodwork project.' })
+usePageSeo({
+  title: 'Contact | Wood Zone',
+  description: 'Speak with the Wood Zone team in Amman, Jordan about your woodwork project. Call, email or send us a message.',
+  path: '/contact'
+})
 </script>
 
 <template>
