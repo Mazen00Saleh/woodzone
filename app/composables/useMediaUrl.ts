@@ -1,5 +1,5 @@
-/** Returns a function that turns a stored file key into its public address on the media domain. */
+/** Returns a function that turns a stored file key into its public address in Supabase Storage. */
 export const useMediaUrl = () => {
-  const base = useRuntimeConfig().public.mediaBaseUrl.replace(/\/+$/, '')
-  return (path: string | null | undefined) => (path ? `${base}/${path}` : '')
+  const { url } = useRuntimeConfig().public.supabase
+  return (path: string | null | undefined) => (path ? mediaPublicUrl(url, path) : '')
 }

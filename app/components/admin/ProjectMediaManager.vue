@@ -83,7 +83,7 @@ const smallBtn = 'rounded-md border border-stone bg-white px-2.5 py-1.5 text-xs 
       <h3 class="text-sm font-semibold">Video</h3>
       <div v-if="videos.length" class="mt-2 space-y-2">
         <div v-for="v in videos" :key="v.id" class="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border border-stone bg-white p-2">
-          <video :src="`${mediaUrl(v.storage_path)}#t=0.5`" preload="metadata" muted playsinline class="aspect-video w-32 shrink-0 rounded bg-charcoal object-cover" />
+          <video :src="mediaUrl(v.storage_path)" :poster="mediaUrl(videoStillPath(v.storage_path))" preload="none" muted playsinline class="aspect-video w-32 shrink-0 rounded bg-charcoal object-cover" />
           <div class="min-w-0 flex-1 basis-24 text-xs text-charcoal/60">
             <p class="font-medium text-charcoal/80">Project video</p>
             <p>{{ v.size_bytes ? formatBytes(v.size_bytes) : 'Video' }}</p>
@@ -106,7 +106,7 @@ const smallBtn = 'rounded-md border border-stone bg-white px-2.5 py-1.5 text-xs 
         <button type="button" class="rounded-md bg-wood px-3 py-1.5 text-sm font-medium text-white hover:bg-wood-light" @click="videoInput?.click()">Choose video</button>
       </div>
       <input ref="videoInput" type="file" class="sr-only" tabindex="-1" :accept="VIDEO_TYPES.join(',')" @change="pick($event, true)" />
-      <p class="mt-1.5 text-[11px] text-charcoal/45">Any common video format (MP4, MOV, WebM), up to 500 MB. It is converted to MP4 so it plays everywhere. Replacing keeps the old video until the new one has uploaded.</p>
+      <p class="mt-1.5 text-[11px] text-charcoal/45">Any common video format (MP4, MOV, WebM), up to 500 MB. It is converted to MP4 so it plays everywhere, and made smaller if it is over 50 MB. Replacing keeps the old video until the new one has uploaded.</p>
     </div>
 
     <!-- Photos -->

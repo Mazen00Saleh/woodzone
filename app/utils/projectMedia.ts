@@ -6,7 +6,7 @@ export const sortedMedia = (project: ProjectWithMedia) => [...project.media].sor
 
 /**
  * The cover photo: the one the owner chose. Without a choice, a project that has a video has no cover
- * (its video's first frame is used instead); a photo-only project falls back to its first photo.
+ * (its video's still picture is used instead); a photo-only project falls back to its first photo.
  */
 export const projectCover = (project: ProjectWithMedia): ProjectMediaRecord | undefined => {
   const media = sortedMedia(project)

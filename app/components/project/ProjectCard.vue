@@ -4,8 +4,15 @@ import type { ProjectWithMedia } from '~/types/models'
 const props = defineProps<{ project: ProjectWithMedia; wide?: boolean }>()
 const mediaUrl = useMediaUrl()
 const cover = computed(() => projectCover(props.project))
-// Projects are mostly a single video: with no photo, the card shows the video's first frame.
+// Projects are mostly a single video: with no photo, the card shows the video's still picture.
+// Only if that picture is missing does it load part of the video itself.
 const video = computed(() => (cover.value ? undefined : projectVideos(props.project)[0]))
+const stillImage = ref<HTMLImageElement>()
+const stillMissing = ref(false)
+onMounted(() => {
+  // The picture may have failed before the page became interactive.
+  if (stillImage.value?.complete && !stillImage.value.naturalWidth) stillMissing.value = true
+})
 const hasVideo = computed(() => projectVideos(props.project).length > 0)
 </script>
 
@@ -19,6 +26,15 @@ const hasVideo = computed(() => projectVideos(props.project).length > 0)
         :alt="PHOTO_ALT"
         loading="lazy"
         class="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-out-expo group-hover:scale-105"
+      />
+      <img
+        v-else-if="video && !stillMissing"
+        ref="stillImage"
+        :src="mediaUrl(videoStillPath(video.storage_path))"
+        :alt="PHOTO_ALT"
+        loading="lazy"
+        class="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-out-expo group-hover:scale-105"
+        @error="stillMissing = true"
       />
       <video
         v-else-if="video"

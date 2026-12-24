@@ -6,10 +6,8 @@ export default defineNitroPlugin((nitro) => {
 
   nitro.hooks.hook('render:html', (html, { event }) => {
     const nonce = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(16))))
-    const { public: pub, r2 } = useRuntimeConfig(event)
+    const { public: pub } = useRuntimeConfig(event)
     const supabase = pub.supabase.url ? new URL(pub.supabase.url).origin : ''
-    const media = pub.mediaBaseUrl ? new URL(pub.mediaBaseUrl).origin : ''
-    const uploads = r2.accountId ? `https://${r2.accountId}.r2.cloudflarestorage.com` : ''
 
     // Only the parts Nuxt itself writes get the code. The page content (html.body) never does.
     const allow = (parts: string[]) => parts.map((part) => part.replace(/<script(?=[\s>])/g, `<script nonce="${nonce}"`))
@@ -22,9 +20,9 @@ export default defineNitroPlugin((nitro) => {
       'script-src': ["'self'", `'nonce-${nonce}'`, 'https://challenges.cloudflare.com'],
       'style-src': ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
       'font-src': ["'self'", 'https://fonts.gstatic.com'],
-      'img-src': ["'self'", 'data:', 'blob:', media],
-      'media-src': ["'self'", 'blob:', media],
-      'connect-src': ["'self'", supabase, supabase.replace(/^https/, 'wss'), uploads], // uploads: the dashboard sends files straight to R2
+      'img-src': ["'self'", 'data:', 'blob:', supabase], // project photos and videos are in Supabase Storage
+      'media-src': ["'self'", 'blob:', supabase],
+      'connect-src': ["'self'", supabase, supabase.replace(/^https/, 'wss')],
       'worker-src': ["'self'", 'blob:'], // the video converter runs in a worker
       'frame-src': ['https://challenges.cloudflare.com', 'https://www.google.com'], // bot check and map
       'frame-ancestors': ["'none'"],
