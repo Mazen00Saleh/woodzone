@@ -54,6 +54,8 @@ export default defineNuxtConfig({
   // Folders group components for maintainability; names stay unprefixed (<Container>, <AppHeader>).
   components: [{ path: '~/components', pathPrefix: false }],
   app: {
+    // Not the default /_nuxt/: some browsers stored "not found" answers for scripts there during the 24 Dec 2026 deployment.
+    buildAssetsDir: '/_wz/',
     head: {
       htmlAttrs: { lang: 'en' },
       title: 'Wood Zone | Interior & Exterior Woodworking',
