@@ -1,3 +1,5 @@
+import { fileURLToPath } from 'node:url'
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
@@ -38,6 +40,12 @@ export default defineNuxtConfig({
           'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()'
         }
       }
+    }
+  },
+  hooks: {
+    // On Cloudflare, use our small wrapper around Nitro's entry (see server/worker.ts).
+    'nitro:init'(nitro) {
+      if (nitro.options.preset === 'cloudflare-module') nitro.options.entry = fileURLToPath(new URL('./server/worker.ts', import.meta.url))
     }
   },
   // Tailwind's nesting plugin is not used (and tailwindcss 3.4 does not ship it), so disable it to silence the build warning.
