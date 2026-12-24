@@ -127,10 +127,9 @@ const label = 'mb-1.5 block text-sm font-medium text-ink/70'
       </p>
     </div>
 
-    <!-- Told before sending: what we use, why, how long and where (Jordan's Personal Data Protection Law, articles 5, 9 and 15). -->
+    <!-- Kept short at the owner's request; what we use, why, how long and where is explained in the privacy policy. -->
     <p class="text-sm leading-relaxed text-ink/70">
-      By sending this form, you agree that Wood Zone may use these details to answer your enquiry, keep them for up to 12 months after our
-      last contact, and store them in Germany. See our
+      By sending this form, you agree to our
       <NuxtLink to="/privacy" target="_blank" class="font-medium text-ink underline underline-offset-4">privacy policy</NuxtLink>.
     </p>
 
