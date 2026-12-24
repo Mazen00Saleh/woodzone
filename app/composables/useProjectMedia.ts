@@ -19,7 +19,7 @@ const apiMessage = (e: unknown, fallback: string) => {
   return fallback
 }
 
-/** Sends the file straight to R2 with real upload progress (fetch cannot report it). */
+/** Sends the file straight to Supabase Storage with real upload progress (fetch cannot report it). */
 function putWithProgress(url: string, body: Blob, headers: Record<string, string>, onProgress: (fraction: number) => void) {
   return new Promise<void>((resolve, reject) => {
     const xhr = new XMLHttpRequest()
@@ -57,6 +57,7 @@ export function useProjectMedia(projectId: string, initialMedia: ProjectMediaRec
       let mime = file.type.toLowerCase()
       let width: number | null = null
       let height: number | null = null
+      let still: Blob | null = null
 
       if (task.kind === 'image') {
         const out = await resavePhoto(file)
@@ -72,16 +73,21 @@ export function useProjectMedia(projectId: string, initialMedia: ProjectMediaRec
         mime = out.mime
         width = out.width
         height = out.height
+        still = await videoStill(blob)
       }
 
       update(task.id, { status: 'uploading', progress: 0 })
-      const signed = await $fetch<{ key: string; url: string; headers: Record<string, string> }>('/api/admin/media/sign', {
+      const signed = await $fetch<{ key: string; url: string; stillUrl: string | null; headers: Record<string, string> }>('/api/admin/media/sign', {
         method: 'POST',
         body: { projectId, contentType: mime, size: blob.size }
       }).catch((e) => {
         throw new Error(apiMessage(e, 'Could not start the upload. Please try again.'))
       })
 
+      // The still goes first and is only a helper: without it, pages fall back to showing the video itself.
+      if (still && signed.stillUrl) {
+        await putWithProgress(signed.stillUrl, still, { ...signed.headers, 'Content-Type': 'image/jpeg' }, () => {}).catch(() => {})
+      }
       await putWithProgress(signed.url, blob, signed.headers, (f) => update(task.id, { progress: f }))
 
       update(task.id, { status: 'saving', progress: 1 })

@@ -19,7 +19,9 @@ const hasPhotos = computed(() => media.value.some((m) => m.kind === 'image'))
 // A project is usually one showcase video. With a video, the photo (if any) is only its poster;
 // without one, the cover photo becomes the page header image. Every other part is optional.
 const heroImage = computed(() => (videos.value.length ? undefined : cover.value))
-const poster = computed(() => (cover.value ? mediaUrl(cover.value.storage_path) : undefined))
+const stillOf = (video: { storage_path: string }) => mediaUrl(videoStillPath(video.storage_path))
+// The first video waits behind the cover photo if there is one, otherwise behind its own still.
+const poster = computed(() => (cover.value ? mediaUrl(cover.value.storage_path) : videos.value[0] && stillOf(videos.value[0])))
 
 const siteUrl = useSiteUrl()
 usePageSeo(() => {
@@ -39,7 +41,6 @@ usePageSeo(() => {
       ]
     }
   ]
-  // Google needs a picture to show a video in its results, so this only applies once a cover photo is chosen.
   const video = videos.value[0]
   if (video && poster.value) {
     schema.push({
@@ -88,13 +89,13 @@ usePageSeo(() => {
             :key="v.id"
             controls
             playsinline
-            preload="metadata"
-            :poster="i === 0 ? poster : undefined"
+            preload="none"
+            :poster="i === 0 ? poster : stillOf(v)"
             class="aspect-video w-full rounded-4xl bg-ink object-contain shadow-[0_40px_90px_-30px_rgb(16_26_46/0.7)]"
             :aria-label="`${project.title}, video${videos.length > 1 ? ` ${i + 1}` : ''}`"
           >
-            <!-- #t=0.001 makes mobile Safari show the first frame instead of a blank player. -->
-            <source :src="`${mediaUrl(v.storage_path)}#t=0.001`" :type="v.mime_type" />
+            <!-- Nothing is downloaded until someone presses play (preload="none"); the poster shows meanwhile. -->
+            <source :src="mediaUrl(v.storage_path)" :type="v.mime_type" />
             Your browser cannot play this video.
           </video>
         </div>

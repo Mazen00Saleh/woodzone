@@ -10,17 +10,13 @@ export default defineNuxtConfig({
     types: '~/types/database.types.ts'
   },
   runtimeConfig: {
-    // Server-only secrets (never exposed to the browser). Set via NUXT_R2_* / NUXT_CLOUDFLARE_* in .env.
-    r2: { accountId: '', bucket: 'woodzone-media', accessKeyId: '', secretAccessKey: '' },
-    cloudflareAnalyticsToken: '',
+    // Server-only secrets (never exposed to the browser).
     // Contact form: shared secret for the database submit function, and the Turnstile secret.
     contactSecret: '',
     turnstileSecret: '',
     public: {
       // Cloudflare Turnstile site key (public by design).
       turnstileSiteKey: '',
-      // Public address of the R2 bucket (NUXT_PUBLIC_MEDIA_BASE_URL).
-      mediaBaseUrl: 'https://media.woodzonehpl.com',
       // Production domain encoded in QR codes (NUXT_PUBLIC_SITE_URL). Must not change once codes are printed.
       siteUrl: ''
     }

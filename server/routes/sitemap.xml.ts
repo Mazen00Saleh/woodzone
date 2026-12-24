@@ -9,9 +9,8 @@ const xml = (text: string) =>
   text.replace(/[<>&'"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' })[c]!)
 
 export default defineEventHandler(async (event) => {
-  const { siteUrl, mediaBaseUrl } = useRuntimeConfig(event).public
+  const { siteUrl, supabase } = useRuntimeConfig(event).public
   const site = (siteUrl || getRequestURL(event).origin).replace(/\/+$/, '')
-  const media = mediaBaseUrl.replace(/\/+$/, '')
 
   const client = await serverSupabaseClient<Database>(event)
   const projects = await listPublishedProjects(client).catch((error) => {
@@ -32,7 +31,7 @@ export default defineEventHandler(async (event) => {
   const entries = [
     ...[...mainNav, ...legalNav].map((item) => url(item.to)),
     ...projects.map((p) =>
-      url(`/projects/${p.slug}`, p.updated_at, p.media.filter((m) => m.kind === 'image').map((m) => `${media}/${m.storage_path}`))
+      url(`/projects/${p.slug}`, p.updated_at, p.media.filter((m) => m.kind === 'image').map((m) => mediaPublicUrl(supabase.url, m.storage_path)))
     )
   ]
 

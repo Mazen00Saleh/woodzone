@@ -86,11 +86,12 @@ usePageSeo({
       <p>Your enquiry is read by the people at Wood Zone and AL Hammam Group who deal with it. These companies provide the services the site runs on:</p>
       <ul>
         <li>
-          <strong>Supabase</strong> stores contact form messages in its database.
+          <strong>Supabase</strong> stores contact form messages in its database, and stores and delivers our project photos and videos. Your
+          browser connects to Supabase to load them, so Supabase receives your IP address.
           <a href="https://supabase.com/privacy" target="_blank" rel="noopener">Supabase privacy policy</a>
         </li>
         <li>
-          <strong>Cloudflare</strong> delivers the site, its photos and videos, and measures visits. Its Turnstile check, on the contact page, looks at
+          <strong>Cloudflare</strong> delivers the site and measures visits. Its Turnstile check, on the contact page, looks at
           technical signals such as your IP address and browser to tell people from bots.
           <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare privacy policy</a> and
           <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener">Turnstile details</a>
@@ -106,7 +107,7 @@ usePageSeo({
 
     <template #abroad>
       <p>
-        Contact form messages are stored in Frankfurt, Germany. Cloudflare and Google run networks in many countries, so the technical
+        Contact form messages are stored in Frankfurt, Germany. Supabase, Cloudflare and Google run networks in many countries, so the technical
         details they receive may also be handled outside Jordan. By sending the form, you agree to your message being stored outside
         Jordan in this way. If you would rather not, call us instead.
       </p>

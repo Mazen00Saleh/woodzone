@@ -62,7 +62,7 @@ export async function updateProject(client: DbClient, id: string, input: Project
 /**
  * Deletes a project. The row goes first (its media rows are removed by cascade), so a failure can never
  * leave a published project pointing at missing files. The project's stored files are then removed from
- * R2 by folder (through the admin-only server route), which also catches files left by failed uploads.
+ * storage by folder (through the admin-only server route), which also catches files left by failed uploads.
  * Returns false if file cleanup did not fully succeed.
  */
 export async function deleteProject(client: DbClient, id: string): Promise<{ filesRemoved: boolean }> {

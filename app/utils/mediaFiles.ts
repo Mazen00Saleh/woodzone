@@ -6,6 +6,7 @@ export const VIDEO_TYPES = ['video/mp4', 'video/webm', 'video/quicktime'] as con
 export const ACCEPT_ATTRIBUTE = [...IMAGE_TYPES, ...VIDEO_TYPES].join(',')
 
 export const MAX_IMAGE_INPUT_BYTES = 50 * 1024 * 1024
+/** Largest video that can be chosen. Anything over MAX_STORED_BYTES is made smaller before it is uploaded. */
 export const MAX_VIDEO_BYTES = 500 * 1024 * 1024
 export const IMAGE_MAX_EDGE = 2400
 /** Every photo uses the same alt text (screen readers, broken images, search engines). */
